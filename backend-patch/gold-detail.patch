@@ -1,0 +1,21 @@
+--- a/backend-api/src/main/java/pe/edu/vallegrande/bigdata/api/service/impl/JobServiceImpl.java
++++ b/backend-api/src/main/java/pe/edu/vallegrande/bigdata/api/service/impl/JobServiceImpl.java
+@@ -93,10 +93,15 @@
+ 
+     @Override
+     public List<Map<String, String>> gold(String tabla) {
+-        if (!HackathonSchema.INDICATOR.equalsIgnoreCase(tabla)) {
+-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Tabla Gold disponible: " + HackathonSchema.INDICATOR);
++        String fileName;
++        if (HackathonSchema.INDICATOR.equalsIgnoreCase(tabla)) {
++            fileName = HackathonSchema.INDICATOR_FILE;
++        } else if (HackathonSchema.DETAIL.equalsIgnoreCase(tabla)) {
++            fileName = HackathonSchema.DETAIL_FILE;
++        } else {
++            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Tabla Gold no disponible");
+         }
+-        Path csv = ProjectPaths.job(JobType.TRANSFORMATION.jobId()).resolve(WorkerProtocol.GOLD).resolve(HackathonSchema.INDICATOR_FILE + ".csv");
++        Path csv = ProjectPaths.job(JobType.TRANSFORMATION.jobId()).resolve(WorkerProtocol.GOLD).resolve(fileName + ".csv");
+         if (!Files.exists(csv)) {
+             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Aún no existe " + csv);
+         }

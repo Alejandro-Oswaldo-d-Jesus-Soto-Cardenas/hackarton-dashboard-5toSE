@@ -1,0 +1,2 @@
+import {usePolling} from './usePolling'
+export function useBackendStatus(){const {data,error}=usePolling(async()=>{const r=await fetch('/api/resumen');if(![200,404].includes(r.status))throw new Error('Backend no disponible');if(r.status===404){const spec=await fetch('/v3/api-docs');if(!spec.ok||!(spec.headers.get('content-type')??'').includes('json'))throw new Error('Backend no disponible');const json=await spec.json();if(!json.paths?.['/api/resumen'])throw new Error('API incompatible')}return true},10000);return Boolean(data)&&!error}
